@@ -42,7 +42,7 @@ model Course {
   price            Int?
   is_free          Boolean   @default(false)
   is_published     Boolean   @default(false)
-  description      String?
+  description      String?   @db.Text
   introduction_vid String?
   thumbnail_img    String?
   resource         String?
@@ -74,8 +74,8 @@ model Chapter {
 model Content {
   id           String  @id @default(uuid())
   title        String
-  description  String?
-  content_vid  String
+  description  String?  @db.Text
+  content_vid  String   @db.Text
   position     Int
   is_published Boolean @default(false)
 

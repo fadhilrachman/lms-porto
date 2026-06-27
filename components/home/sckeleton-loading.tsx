@@ -2,30 +2,17 @@ import React from "react";
 
 const SckeletonLoading = () => {
   return (
-    <div className="bg-[#1a1a1a] rounded-lg overflow-hidden shadow-lg">
-      <div className="w-full h-48 bg-gray-700 animate-pulse" />
-
-      <div className="p-4">
-        <div className="flex justify-between items-start mb-2">
-          <div className="h-6 bg-gray-700 rounded w-2/3 animate-pulse" />
-          <div className="h-6 bg-gray-700 rounded w-16 animate-pulse" />
+    <div className="bg-surface rounded-xl overflow-hidden border border-white/5 animate-pulse">
+      <div className="aspect-[16/10] w-full bg-white/5" />
+      <div className="p-4 space-y-3">
+        <div className="flex justify-between items-start gap-2">
+          <div className="h-4 bg-white/10 rounded w-2/3" />
+          <div className="h-5 bg-white/10 rounded w-16 shrink-0" />
         </div>
-
-        <div className="h-4 bg-gray-700 rounded w-24 mb-3 animate-pulse" />
-
-        <div className="flex justify-between items-center">
-          <div className="flex space-x-1">
-            {[...Array(5)].map((_, i) => (
-              <div
-                key={i}
-                className="w-5 h-5 bg-gray-700 rounded animate-pulse"
-              />
-            ))}
-          </div>
-          <div className="flex items-center space-x-1">
-            <div className="w-5 h-5 bg-gray-700 rounded animate-pulse" />
-            <div className="w-4 h-4 bg-gray-700 rounded animate-pulse" />
-          </div>
+        <div className="h-4 bg-white/10 rounded w-20" />
+        <div className="flex justify-between">
+          <div className="h-3 bg-white/10 rounded w-24" />
+          <div className="h-3 bg-white/10 rounded w-12" />
         </div>
       </div>
     </div>

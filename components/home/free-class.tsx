@@ -2,39 +2,53 @@ import { Card, CardBody } from "@nextui-org/card";
 import Image from "next/image";
 import React from "react";
 import { Button } from "@nextui-org/button";
-import Title from "./title";
+import { useRouter } from "next/navigation";
+import { GraduationCap } from "lucide-react";
 import kobuAgencyImage from "@/public/images/kobu-agency.jpg";
 
 const FreeClass = () => {
+  const router = useRouter();
+
   return (
-    <Card className="mx-6 h-48 md:mx-[300px] p-0 rounded-3xl bg-gradient-to-br from-indigo-800 to-backgroundColor text-white">
-      <CardBody className="p-0 overflow-hidden">
-        <div className="w-full">
-          <div className="absolute right-0">
+    <section className="px-6 md:px-16">
+      <Card className="relative overflow-hidden rounded-2xl border border-white/5 bg-gradient-to-br from-indigo-900/60 via-indigo-950/40 to-background">
+        <CardBody className="p-0">
+          <div className="absolute inset-0">
             <Image
-              alt="free-class-bg"
-              className="h-max opacity-30"
+              alt=""
+              className="object-cover w-full h-full opacity-20"
               src={kobuAgencyImage}
-              style={{ objectPosition: "0 -100px" }}
+              fill
+              sizes="100vw"
+              style={{ objectPosition: "center 30%" }}
             />
           </div>
-          <div className="space-y-4 p-6 w-full h-screen absolute">
-            <Title
-              subTitle="Join Free Classes"
-              subTitle2="Lorem ipsum dolor sit amet consectetur adipisicing elit. Est, excepturi"
-            />
+          <div className="relative z-10 flex flex-col md:flex-row items-center justify-between gap-6 px-8 py-10 md:px-14 md:py-14">
+            <div className="space-y-2 text-center md:text-left">
+              <div className="inline-flex items-center gap-2 text-emerald-400 text-sm font-medium">
+                <GraduationCap className="w-4 h-4" />
+                <span>No cost. No catch.</span>
+              </div>
+              <h3 className="text-2xl md:text-3xl font-bold text-white">
+                Start Learning for Free
+              </h3>
+              <p className="text-slate-400 max-w-md text-sm md:text-base">
+                Access our curated selection of free classes and start building
+                real skills today — no credit card required.
+              </p>
+            </div>
             <Button
               color="primary"
-              onPress={() => {
-                window.open();
-              }}
+              size="lg"
+              onPress={() => router.push("/course?is_free=true")}
+              className="shrink-0"
             >
-              Join
+              Browse Free Classes
             </Button>
           </div>
-        </div>
-      </CardBody>
-    </Card>
+        </CardBody>
+      </Card>
+    </section>
   );
 };
 

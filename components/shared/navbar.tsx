@@ -52,15 +52,15 @@ export const Navbar = () => {
   }, []);
 
   return (
-    <NextUINavbar className="shadow px-6" maxWidth="full" position="sticky">
+    <NextUINavbar className="shadow px-6 py-0 h-14 min-h-14" maxWidth="full" position="sticky">
       <NavbarContent className="basis-1/5 sm:basis-full" justify="start">
-        <NavbarBrand as="li" className="gap-3 max-w-fit">
+        <NavbarBrand as="li" className="gap-2 max-w-fit">
           <NextLink className="flex justify-start items-center gap-1" href="/">
             <Logo />
-            <p className="font-bold text-inherit">LMS</p>
+            <p className="font-bold text-sm text-inherit">LMS</p>
           </NextLink>
         </NavbarBrand>
-        <ul className="hidden lg:flex gap-4 justify-start ml-2">
+        <ul className="hidden lg:flex gap-3 justify-start ml-2">
           {siteConfig.navItems.map((item) => (
             <NavbarItem key={item.href}>
               <NextLink
